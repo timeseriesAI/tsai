@@ -19,6 +19,7 @@ import zipfile
 import tempfile
 try: from urllib import urlretrieveda
 except ImportError: from urllib.request import urlretrieve
+import urllib.request
 import shutil
 from distutils.util import strtobool
 from fastai.tabular.core import make_date
@@ -2083,7 +2084,7 @@ def decompress_from_url(url, target_dir=None, verbose=False):
         fname = os.path.basename(url)
         tmpdir = tempfile.mkdtemp()
         tmpfile = os.path.join(tmpdir, fname)
-        urlretrieve(url, tmpfile)
+        urllib.request.urlretrieve(url, tmpfile) # stdlib, not fastcore.net (its browser UA gets 401s)
         pv("...data downloaded", verbose)
 
         # Decompress
