@@ -38,4 +38,5 @@ include = ["tsai", "tsai.*"]
 tst_flags = 'local slow extras onnx'
 jupyter_hooks = true
 custom_sidebar = true
+test_use_ipython = true
  
