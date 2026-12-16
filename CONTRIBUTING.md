@@ -108,12 +108,12 @@ If you have already set up your environment, you can proceed with the following 
    nbdev-export
 
    # 3. Run the test suite in-process (avoids MPS-related crashes)
-   #    --do_print and --timing are optional; drop them for quieter output
-   nbdev-test --n_workers 0 --do_print --timing
+   #    --do-print and --timing are optional; drop them for quieter output
+   nbdev-test --n-workers 0 --do-print --timing
    ```
 
    **Rule of thumb:** use `nbdev-prepare` unless you're on macOS and hit Metal flakes,
-   then fall back to the individual sequence with `--n_workers 0`.
+   then fall back to the individual sequence with `--n-workers 0`.
 
    **Optional — update the documentation site.** Only run this if you intentionally
    want to refresh the docs (the `quarto-ghp3` workflow rebuilds and publishes them

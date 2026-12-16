@@ -21,11 +21,11 @@ The source of truth for tsai is **`nbs/*.ipynb`**. Files in `tsai/` that carry a
 `nbdev-test` is how you actually run a notebook: it spins up a fresh kernel for each `.ipynb`, executes every cell top to bottom, and surfaces any failed assertion, `test_eq`, or raised exception as a cell-level error with traceback. Running it is required to confirm in-notebook tests pass.
 
 Before declaring work complete:
-- **macOS (Apple Silicon):** `nbdev-test --n_workers 0 --do_print` — runs in-process; avoids MPS-related Metal compiler crashes that hit the parallel runner under load.
+- **macOS (Apple Silicon):** `nbdev-test --n-workers 0 --do-print` — runs in-process; avoids MPS-related Metal compiler crashes that hit the parallel runner under load.
 - **Linux / CI:** `nbdev-prepare` — bundles export + test + clean.
 
 For targeted spot checks during iteration:
-- One or a few notebooks: `nbdev-test --file_re '^(004_|005_|009_)' --n_workers 0`
+- One or a few notebooks: `nbdev-test --file-re '^(004_|005_|009_)' --n-workers 0`
 - Slow tests: add `--flags slow`
 - A single symbol's behavior: importing it in a fresh Python process is often faster than running the whole notebook.
 
@@ -52,7 +52,7 @@ nbdev-prepare
 # to avoid MPS-related crashes in the parallel runner
 nbdev-clean
 nbdev-export
-nbdev-test --n_workers 0 --do_print
+nbdev-test --n-workers 0 --do-print
 
 # Run tests only
 nbdev-test
