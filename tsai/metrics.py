@@ -187,9 +187,10 @@ lift_at_specificity = AccumMetric(_lift_at_specificity, specificity=.95, activat
                                   flatten=False, name='lift_at_specificity')
 
 def _top_k_lift(inp, targ, k=0.01):
-    """Top k over random k lift calculated as the ratio between precision at 
-    top k % positive probabilities and average ratio"""
-    top_k_thr = torch.sort(inp).values[-int(k * len(inp))]
+    """Precision among the top fraction `k` of scores divided by the overall positive rate.
+    Round the count down with a minimum of one and include ties at the cutoff."""
+    top_k = max(1, int(k * len(inp)))
+    top_k_thr = torch.sort(inp).values[-top_k]
     return targ[(inp >= top_k_thr).data].float().mean() / (targ == 1).float().mean()
 
 top_k_lift = AccumMetric(_top_k_lift, k=.01, activation=ActivationType.BinarySoftmax, flatten=False, name='top_k_lift')
