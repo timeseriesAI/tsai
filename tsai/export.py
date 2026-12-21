@@ -82,8 +82,6 @@ import urllib.request
 from itertools import chain
 from pathlib import Path, PurePath
 from typing import Generator, Tuple, Union
-from jupyter_core.paths import jupyter_runtime_dir
-from traitlets.config import MultipleInstanceError
 
 _FILE_ERROR = "Can't identify the notebook {}."
 _CONN_ERROR = "Unable to access server;\n" \
@@ -93,6 +91,7 @@ def _list_maybe_running_servers(runtime_dir=None) -> Generator[dict, None, None]
     """ Iterate over the server info files of running notebook servers.
     """
     if runtime_dir is None:
+        from jupyter_core.paths import jupyter_runtime_dir
         runtime_dir = jupyter_runtime_dir()
     runtime_dir = Path(runtime_dir)
 
@@ -129,6 +128,7 @@ def _get_sessions(srv):
         raise urllib.error.HTTPError(_CONN_ERROR)
 
 def _find_nb() -> Union[Tuple[dict, PurePath], Tuple[None, None]]:
+    from traitlets.config import MultipleInstanceError
     try:
         kernel_id = _get_kernel_id()
     except (MultipleInstanceError, RuntimeError):
