@@ -16,7 +16,7 @@ class _TSSequencerEncoderLayer(nn.Module):
     def __init__(self, d_model:int, q_len:int=None, lstm_dropout:float=0., dropout:float=0, drop_path_rate:float=0.,
                  mlp_ratio:int=1, lstm_bias:bool=True, act:str='gelu', pre_norm:bool=False):
         super().__init__()
-        self.bilstm = nn.LSTM(q_len, q_len, num_layers=1, bidirectional=True, bias=lstm_bias)
+        self.bilstm = nn.LSTM(q_len, q_len, num_layers=1, batch_first=True, bidirectional=True, bias=lstm_bias)
         self.dropout = nn.Dropout(lstm_dropout) if lstm_dropout else nn.Identity()
         self.fc = nn.Linear(2 * q_len, q_len)
         self.lstm_norm = nn.LayerNorm(d_model)
