@@ -182,7 +182,6 @@ def plot_metrics(self: Recorder, nrows=None, ncols=None, figsize=None, final_los
                 results['valid_final_loss'] = results['valid_loss']
 
     # set of metrics names
-    names = results.columns
     metric_names = list(dict.fromkeys([n.replace('train_', '').replace('valid_', '') for n in results.columns]))
      
     # Plot
@@ -199,20 +198,19 @@ def plot_metrics(self: Recorder, nrows=None, ncols=None, figsize=None, final_los
     fig, axs = subplots(nrows, ncols, figsize=figsize, **kwargs)
     axs = axs.flatten()[:n]
 
-    for name in names:
+    for name, column in results.items():
+        m = column.values
         xs = np.arange(0, len(results))
         if name in ['train_loss', 'valid_loss']: 
             ax_idx = 0
-            m = results[name].values
             title = 'losses'
         elif name in ['train_final_loss', 'valid_final_loss']: 
             ax_idx = 1
-            m = results.loc[len(results) - sel_idxs:, name].values
+            m = m[-sel_idxs:]
             xs = xs[-sel_idxs:]
             title = 'final losses'
         else: 
             ax_idx = metric_names.index(name.replace("valid_", "").replace("train_", "")) + final_losses
-            m = results[name].values
             title = name.replace("valid_", "").replace("train_", "")
         if 'train' in name:
             color = '#1f77b4'
